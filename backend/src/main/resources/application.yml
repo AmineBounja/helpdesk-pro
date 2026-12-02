@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: helpdesk-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/helpdesk}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: ${SERVER_PORT:8083}
+
+helpdesk:
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173,http://localhost:5174,http://localhost:5175}
+  jwt:
+    secret: ${JWT_SECRET:helpdesk-pro-2026-super-secret-signing-key-at-least-32-chars!!}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
